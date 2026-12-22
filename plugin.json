@@ -1,0 +1,31 @@
+{
+  "identifier": "map",
+  "name": "Map embed",
+  "version": "1.0.0",
+  "author": "7th Pixel Studio",
+  "description": "A map of a place from OpenStreetMap or Google Maps, loaded only when the visitor asks for it (or at once after cookie consent, if the site chooses).",
+  "requires_mcms": ">=0.3.0",
+  "templates": ["map.json"],
+  "js": ["map.js"],
+  "css": ["map.css"],
+  "editor_js": [],
+  "editor_css": [],
+  "dependencies": [],
+  "settings": {
+    "provider": {
+      "type": "choice",
+      "label": "Map service",
+      "default": "osm",
+      "required": true,
+      "choices": [
+        {"value": "osm", "label": "OpenStreetMap"},
+        {"value": "google", "label": "Google Maps"}
+      ]
+    },
+    "autoload": {"type": "boolean", "label": "Load at once after cookie consent", "help_text": "With the cookie_consent plugin on: load maps without a click for visitors who accepted. Off: always ask.", "default": false},
+    "show_label": {"type": "text", "label": "Show map button", "default": "Show map", "required": true, "max_length": 40},
+    "notice": {"type": "text", "label": "Notice under the button", "help_text": "{provider} is replaced by the service's name.", "default": "The map loads from {provider}, which receives your IP address.", "required": true, "max_length": 200},
+    "map_label": {"type": "text", "label": "Map name", "help_text": "For screen readers, unless a map sets label=.", "default": "Map", "required": true, "max_length": 60},
+    "accent": {"type": "color", "label": "Button colour", "help_text": "Empty: the theme's accent colour."}
+  }
+}

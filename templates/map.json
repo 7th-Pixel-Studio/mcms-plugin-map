@@ -1,0 +1,45 @@
+{
+  "identifier": "map",
+  "name": "Map",
+  "kind": "component",
+  "description": "A map with a Show map button, the address and a link to the map. Set lat= and lon= in Plugin options, and the link's address.",
+  "tree": {
+    "version": 1,
+    "tree": {
+      "id": "a7c22212-2e2e-4c28-8116-b5bc4ed744cd",
+      "component_id": "stack",
+      "values": {
+        "plugin": "map",
+        "plugin_options": "lat=-1.2864; lon=36.8172; zoom=16; label=Our office",
+        "id": "a7c22212-2e2e-4c28-8116-b5bc4ed744cd"
+      },
+      "style": {},
+      "data_context": {},
+      "children": [
+        {
+          "id": "faae4af0-9c4a-4056-bf33-c1117236f307",
+          "component_id": "paragraph",
+          "values": {
+            "content": "Kenyatta Avenue, Nairobi",
+            "id": "faae4af0-9c4a-4056-bf33-c1117236f307"
+          },
+          "style": {},
+          "data_context": {},
+          "children": []
+        },
+        {
+          "id": "5d5c1623-acc7-4fbb-83cb-013ffa791cc2",
+          "component_id": "link",
+          "values": {
+            "content": "Open in OpenStreetMap",
+            "href": "https://www.openstreetmap.org/?mlat=-1.2864&mlon=36.8172#map=16/-1.2864/36.8172",
+            "id": "5d5c1623-acc7-4fbb-83cb-013ffa791cc2"
+          },
+          "style": {},
+          "data_context": {},
+          "children": []
+        }
+      ]
+    }
+  }
+}

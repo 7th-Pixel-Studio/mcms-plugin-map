@@ -1,0 +1,68 @@
+/* Map embed for MCMS. The placeholder and the map share one size, so the page
+   does not jump when the map loads. */
+
+.mcms-map {
+  position: relative;
+  width: 100%;
+  height: min(var(--mcms-map-height, 360px), 80vh);
+  margin-bottom: var(--space-sm, 0.75rem);
+  overflow: hidden;
+  border: var(--border-width, 1px) solid var(--color-border, rgb(0 0 0 / 15%));
+  border-radius: var(--radius-lg, 0.75rem);
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 14px,
+      var(--color-border, rgb(0 0 0 / 6%)) 14px 15px
+    ),
+    var(--color-surface-alt, var(--color-surface, #f3f4f6));
+}
+
+.mcms-map__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm, 0.75rem);
+  height: 100%;
+  padding: var(--space-md, 1rem);
+  text-align: center;
+}
+
+.mcms-map__button {
+  min-height: var(--size-control-height, 2.75rem);
+  padding: 0 var(--space-lg, 1.5rem);
+  border: 0;
+  border-radius: var(--radius-full, 999px);
+  background: var(--plugin-map-accent, var(--color-accent, #2563eb));
+  color: var(--color-on-accent, #fff);
+  font: inherit;
+  font-weight: var(--font-weight-bold, 600);
+  cursor: pointer;
+}
+
+.mcms-map__button:focus-visible,
+.mcms-map__iframe:focus-visible {
+  outline: 3px solid var(--color-focus, #2563eb);
+  outline-offset: 2px;
+}
+
+.mcms-map__notice {
+  max-width: 28rem;
+  margin: 0;
+  color: var(--color-text-muted, inherit);
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+.mcms-map__iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media print {
+  .mcms-map {
+    display: none;
+  }
+}
